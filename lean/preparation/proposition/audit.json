@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positively oriented interval integral above zero does not depend on the value assigned at the singleton endpoint zero.",
+      "clause": "bessel-series",
+      "conclusion": "The same series supplies the first-kind function at the original order in the integrand and at the next order in the bound.",
+      "definitions": "The base is half the argument and the exponent the order plus twice the index. The denominator is the factorial times Gamma at the order plus the index plus one.",
+      "dependencies": "The series uses Mathlib real powers, natural factorial, real Gamma and the infinite sum over natural indices.",
+      "hypotheses": "Equation One dot Three defines the function for positive arguments. In this target both used orders exceed negative one half, making every Gamma argument in the series positive.",
+      "nonvacuity": "At order zero and argument one the series consists of positive terms and converges by the ratio test.",
+      "quantifiers": "The local function takes real orders and arguments. The sum runs over natural indices beginning at zero.",
+      "scope_and_credit": "The local definition follows the first-kind series in Equation One dot Three of Robert E. Gaunt’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower order boundary and the weights zero and one are excluded by strict inequalities. All interior values remain in scope.",
+      "clause": "parameter-range",
+      "conclusion": "Every admissible order and decay rate is subject to the same positive-constant existence claim and strict upper bound.",
+      "definitions": "The first parameter is the real order in the integrand. The second is the decay rate of the negative exponential weight.",
+      "dependencies": "Real arithmetic and strict order express the domain directly, with no additional numerical cutoff or auxiliary parameters.",
+      "hypotheses": "The order is strictly above negative one half and the decay rate is strictly between zero and one.",
+      "nonvacuity": "The order zero and decay rate one half give an admissible pair, and the weight range includes the whole requested open interval.",
+      "quantifiers": "The two real parameters are universally quantified before the choice of a bound and the subsequent universal endpoint.",
+      "scope_and_credit": "Gaunt poses precisely these ranges in Open Problem Two dot Ten. Remark Two dot Nine describes the restricted range of earlier estimates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero witness is excluded. The bound applies at arbitrarily small positive endpoints and at arbitrarily large ones.",
+      "clause": "uniform-constant",
+      "conclusion": "The same chosen constant bounds the integral at every positive real endpoint for the given pair of parameters.",
+      "definitions": "The scope of the existential quantifier encodes the dependence of the indexed constant on the order and decay rate.",
+      "dependencies": "The witness and endpoint are real, and the conclusion uses their ordinary real order and multiplication.",
+      "hypotheses": "The pair satisfies the order and weight restrictions. The witness is required to be strictly positive by the first conjunct.",
+      "nonvacuity": "Order zero, decay rate one half and endpoint one give an actual instance of the required inequality.",
+      "quantifiers": "The existential quantifier chooses one real constant for each admissible pair, before the universal quantifier over positive endpoints.",
+      "scope_and_credit": "The quantifier order expresses Gaunt’s request for one positive constant such that the bound holds for every positive endpoint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For positive arguments dividing the integrand series by the variable to the order leaves even powers of the variable. The normalized series extends continuously to zero and defines the same integral.",
+      "clause": "strict-weighted-integral-bound",
+      "conclusion": "The integral is strictly less than the multiplier times the negative exponential weight at the endpoint and the next-order Bessel quotient there.",
+      "definitions": "The left side is the interval integral from zero of the negative exponential weight times the Bessel function divided by the variable to the order. On the right the denominator retains that order and the Bessel function uses the next order.",
+      "dependencies": "The comparison uses real volume interval integration, real exponential and power, and the same local first-kind Bessel series on both sides.",
+      "hypotheses": "The upper endpoint is positive, the order exceeds negative one half, the weight is strictly between zero and one, and the multiplier is positive.",
+      "nonvacuity": "The normalized even-power series converges uniformly on every bounded interval after extension at zero by the ratio test. The integral is finite and the Bessel series on the right has positive terms.",
+      "quantifiers": "The comparison applies to every positive real upper endpoint once a positive constant is chosen for the parameter pair.",
+      "scope_and_credit": "The bound is exactly the strict inequality posed by Gaunt on manuscript page eleven. Earlier bounds in Theorem Two dot Six require a further weight restriction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3de9c5c5f53d26880f733038a75dc66ea55d52eafc170179c5d4515f799d06ea",
+  "repository": "lean4human/L4H-20261211-200305-4D4A-GauntWeightedBesselIntegralUpperBound",
+  "reviewer_operation": "site-review-Km-Kqeea1E-FVRm1Xk67op7yqcoU4KAAFqCTKd1s1EY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second preprint version defines the function in Equation One dot Three and poses the full inequality in Open Problem Two dot Ten. The four clauses cover the defining series, the range of parameters, the positive constant uniform over endpoints, and the strict comparison. Remark Two dot Nine describes the earlier weight restriction. The following corollary concerns a different hypergeometric estimate.",
+  "source_digest": "b58db40d2c9135f68928a538e90693dbed22956585fe06b137a3d14a69b32839",
+  "target_id": "proposition"
+}

@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For real order $\\alpha$ and positive argument $y$, use the defining series below. Here $\\Gamma$ is the gamma function.\n\n$$\nI_\\alpha(y)=\\sum_{k=0}^{\\infty}\\frac{(y/2)^{\\alpha+2k}}{k!\\,\\Gamma(\\alpha+k+1)}.\n$$",
+      "id": "bessel-series",
+      "lean_fragment": "  let besselI : ℝ → ℝ → ℝ := fun α y =>\n    tsum (fun k : ℕ =>\n      Real.rpow (y / 2) (α + 2 * (k : ℝ)) /\n        ((Nat.factorial k : ℝ) * Real.Gamma (α + (k : ℝ) + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $I_\\alpha$ denote the modified Bessel function of the first kind of real order $\\alpha$. For each real $\\nu>-\\tfrac12$ and $0<\\gamma<1$, find a positive constant $M_{\\nu,\\gamma}$ depending only on $\\nu$ and $\\gamma$ such that the following inequality holds for every real $x>0$.",
+      "id": "parameter-range",
+      "lean_fragment": "  ∀ ν γ : ℝ, -(1 / 2 : ℝ) < ν → 0 < γ → γ < 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $I_\\alpha$ denote the modified Bessel function of the first kind of real order $\\alpha$. For each real $\\nu>-\\tfrac12$ and $0<\\gamma<1$, find a positive constant $M_{\\nu,\\gamma}$ depending only on $\\nu$ and $\\gamma$ such that the following inequality holds for every real $x>0$.",
+      "id": "uniform-constant",
+      "lean_fragment": "  ∀ ν γ : ℝ, -(1 / 2 : ℝ) < ν → 0 < γ → γ < 1 →\n    ∃ M : ℝ, 0 < M ∧\n      ∀ x : ℝ, 0 < x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\int_0^x e^{-\\gamma t}\\frac{I_\\nu(t)}{t^\\nu}\\,dt < M_{\\nu,\\gamma}\\,e^{-\\gamma x}\\frac{I_{\\nu+1}(x)}{x^\\nu}.\n$$",
+      "id": "strict-weighted-integral-bound",
+      "lean_fragment": "        intervalIntegral.integral\n          (fun t : ℝ => Real.exp (-γ * t) * (besselI ν t / Real.rpow t ν))\n          0 x MeasureTheory.volume <\n          M * Real.exp (-γ * x) * (besselI (ν + 1) x / Real.rpow x ν)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-170912f97411c093deceff433d760eaabd0bf4ef",
+  "reading": {
+    "en": {
+      "contribution": "The target uses the defining series for the first-kind modified Bessel function and expresses the strict upper bound with one positive constant valid at every positive endpoint for each admissible order and weight.",
+      "credit": "Robert E. Gaunt posed the question in the second version of his preprint in 2018. It is Open Problem Two dot Ten in Section Two on manuscript page eleven. The journal article appeared in the Proceedings of the American Mathematical Society in 2019.",
+      "motivation": "Gaunt’s earlier estimates impose a cutoff on the exponential weight that depends on the order. The question seeks an upper bound for every positive weight below one.",
+      "statement": "Let $I_\\alpha$ denote the modified Bessel function of the first kind of real order $\\alpha$. For each real $\\nu>-\\tfrac12$ and $0<\\gamma<1$, find a positive constant $M_{\\nu,\\gamma}$ depending only on $\\nu$ and $\\gamma$ such that the following inequality holds for every real $x>0$.\n\n$$\n\\int_0^x e^{-\\gamma t}\\frac{I_\\nu(t)}{t^\\nu}\\,dt < M_{\\nu,\\gamma}\\,e^{-\\gamma x}\\frac{I_{\\nu+1}(x)}{x^\\nu}.\n$$",
+      "title": "Gaunt’s open problem on an exponentially weighted modified Bessel integral"
+    },
+    "zh": {
+      "contribution": "题面采用第一类修正贝塞尔函数的定义级数。对于每组满足条件的实阶和权重，题面要求选取一个对所有正积分上限都有效的正实常数，给出严格上界。",
+      "credit": "罗伯特·冈特在二〇一八年公开的第二版预印本中提出此问，见第二节手稿第十一页的开放问题二点十。论文于二〇一九年刊于《美国数学会会刊》。",
+      "motivation": "冈特先前所得的上界把指数权重限制在取决于阶数的阈值以下。本题要求对零与一之间的每个权重都能给出上界。",
+      "statement": "记 $I_\\alpha$ 为实阶 $\\alpha$ 的第一类修正贝塞尔函数。对每组实参数 $\\nu>-\\tfrac12$ 和 $0<\\gamma<1$，求一个仅依赖于 $\\nu$ 和 $\\gamma$ 的正常数 $M_{\\nu,\\gamma}$，使下式对每个实数 $x>0$ 都成立。\n\n$$\n\\int_0^x e^{-\\gamma t}\\frac{I_\\nu(t)}{t^\\nu}\\,dt < M_{\\nu,\\gamma}\\,e^{-\\gamma x}\\frac{I_{\\nu+1}(x)}{x^\\nu}.\n$$",
+      "title": "Gaunt 关于指数加权修正贝塞尔积分上界的开放问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-200305-4D4A-GauntWeightedBesselIntegralUpperBound",
+  "review_scope": {
+    "boundary_cases": "The endpoint is strictly positive and the boundary values for the order and weight are excluded. The normalized series at positive arguments has a finite right limit at zero, so the integral agrees with the ordinary integral in the question.",
+    "correspondence": {
+      "conclusion": "The integral from zero to the endpoint is strictly below a positive constant times the negative exponential weight at the endpoint and the next-order Bessel quotient.",
+      "correspondence": "The constant is chosen after the admissible order and rate and before the endpoint. The order shift applies to the Bessel function on the right while the power in the denominator remains the original order.",
+      "definitions": "The target uses the first-kind modified Bessel series in Equation One dot Three, with the same real powers, factorial and Gamma factor.",
+      "hypotheses": "The order is above negative one half, the decay rate lies strictly between zero and one, and the upper endpoint is positive.",
+      "reviewer": "site-review-Km-Kqeea1E-FVRm1Xk67op7yqcoU4KAAFqCTKd1s1EY",
+      "scope": "The target covers the full open range for the weight and all positive upper endpoints in the independently numbered question.",
+      "source_statement": "The target captures Robert E. Gaunt’s Open Problem Two dot Ten, on manuscript page eleven of the second version of the preprint."
+    },
+    "dependencies": "The local defining series and Mathlib real power, Gamma, exponential and volume interval integration implement the mathematical objects in the paper.",
+    "domains": "The order, decay rate, constant and arguments are real. The series uses a natural summation index, beginning at zero.",
+    "nonvacuity": "Order zero, rate one half and endpoint one satisfy the premises. The normalized integrand is integrable on every bounded interval from zero to a positive endpoint.",
+    "preparer": "site-publication-170912f97411c093deceff433d760eaabd0bf4ef",
+    "reviewer": "site-review-Km-Kqeea1E-FVRm1Xk67op7yqcoU4KAAFqCTKd1s1EY",
+    "source_sha256": "b58db40d2c9135f68928a538e90693dbed22956585fe06b137a3d14a69b32839",
+    "target_digest": "d5fc3d1b20a50f5a804f35bfce0e6d73cc516372540205dbad66676d306dd812"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robert E. Gaunt"
+    ],
+    "locator": "Section Two, Open Problem Two dot Ten on manuscript page Eleven. Section One, Equation One dot Three on manuscript page Two defines the function.",
+    "path": "README.md",
+    "prior_credit": "Robert E. Gaunt posed the problem in the second version of the preprint, posted in 2018 and subsequently published in 2019.",
+    "revision": "170912f97411c093deceff433d760eaabd0bf4ef",
+    "sha256": "b58db40d2c9135f68928a538e90693dbed22956585fe06b137a3d14a69b32839"
+  },
+  "source_digest": "b58db40d2c9135f68928a538e90693dbed22956585fe06b137a3d14a69b32839",
+  "sources": {
+    "README.md": {
+      "sha256": "b58db40d2c9135f68928a538e90693dbed22956585fe06b137a3d14a69b32839"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let besselI : ℝ → ℝ → ℝ := fun α y =>\n    tsum (fun k : ℕ =>\n      Real.rpow (y / 2) (α + 2 * (k : ℝ)) /\n        ((Nat.factorial k : ℝ) * Real.Gamma (α + (k : ℝ) + 1)))\n  ∀ ν γ : ℝ, -(1 / 2 : ℝ) < ν → 0 < γ → γ < 1 →\n    ∃ M : ℝ, 0 < M ∧\n      ∀ x : ℝ, 0 < x →\n        intervalIntegral.integral\n          (fun t : ℝ => Real.exp (-γ * t) * (besselI ν t / Real.rpow t ν))\n          0 x MeasureTheory.volume <\n          M * Real.exp (-γ * x) * (besselI (ν + 1) x / Real.rpow x ν)\n",
+    "state": "preparing",
+    "target_digest": "d5fc3d1b20a50f5a804f35bfce0e6d73cc516372540205dbad66676d306dd812"
+  },
+  "target_id": "proposition"
+}
