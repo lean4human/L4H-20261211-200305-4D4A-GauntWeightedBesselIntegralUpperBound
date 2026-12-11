@@ -24,6 +24,30 @@
           "value": "原题要求用阶数加一的第一类修正贝塞尔函数给出严格上界。对零到一之间的每个权重参数，所求常数须使上界在所有正积分上限处成立。"
         }
       },
+      "review": {
+        "boundary_cases": "The endpoint is strictly positive and the boundary values for the order and weight are excluded. The normalized series at positive arguments has a finite right limit at zero, so the integral agrees with the ordinary integral in the question.",
+        "correspondence": {
+          "conclusion": "The integral from zero to the endpoint is strictly below a positive constant times the negative exponential weight at the endpoint and the next-order Bessel quotient.",
+          "correspondence": "The constant is chosen after the admissible order and rate and before the endpoint. The order shift applies to the Bessel function on the right while the power in the denominator remains the original order.",
+          "definitions": "The target uses the first-kind modified Bessel series in Equation One dot Three, with the same real powers, factorial and Gamma factor.",
+          "hypotheses": "The order is above negative one half, the decay rate lies strictly between zero and one, and the upper endpoint is positive.",
+          "reviewer": "site-review-Km-Kqeea1E-FVRm1Xk67op7yqcoU4KAAFqCTKd1s1EY",
+          "scope": "The target covers the full open range for the weight and all positive upper endpoints in the independently numbered question.",
+          "source_statement": "The target captures Robert E. Gaunt’s Open Problem Two dot Ten, on manuscript page eleven of the second version of the preprint."
+        },
+        "dependencies": "The local defining series and Mathlib real power, Gamma, exponential and volume interval integration implement the mathematical objects in the paper.",
+        "domains": "The order, decay rate, constant and arguments are real. The series uses a natural summation index, beginning at zero.",
+        "evidence": {
+          "audit_sha256": "bc2eee4178a08d57ac426c9f74d6442053c3d1005783695d36b65ae2d375abb2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3de9c5c5f53d26880f733038a75dc66ea55d52eafc170179c5d4515f799d06ea"
+        },
+        "nonvacuity": "Order zero, rate one half and endpoint one satisfy the premises. The normalized integrand is integrable on every bounded interval from zero to a positive endpoint.",
+        "preparer": "site-publication-170912f97411c093deceff433d760eaabd0bf4ef",
+        "reviewer": "site-review-Km-Kqeea1E-FVRm1Xk67op7yqcoU4KAAFqCTKd1s1EY",
+        "source_sha256": "b58db40d2c9135f68928a538e90693dbed22956585fe06b137a3d14a69b32839",
+        "target_digest": "d5fc3d1b20a50f5a804f35bfce0e6d73cc516372540205dbad66676d306dd812"
+      },
       "source": {
         "authors": [
           "Robert E. Gaunt"
@@ -34,7 +58,7 @@
         "revision": "170912f97411c093deceff433d760eaabd0bf4ef",
         "sha256": "b58db40d2c9135f68928a538e90693dbed22956585fe06b137a3d14a69b32839"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d5fc3d1b20a50f5a804f35bfce0e6d73cc516372540205dbad66676d306dd812"
     }
   }
