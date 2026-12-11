@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-200305-4D4A-GauntWeightedBesselIntegralUpperBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $I_\\alpha$ denote the modified Bessel function of the first kind of real order $\\alpha$. For each real $\\nu>-\\tfrac12$ and $0<\\gamma<1$, find a positive constant $M_{\\nu,\\gamma}$ depending only on $\\nu$ and $\\gamma$ such that the following inequality holds for every real $x>0$.\n\n$$\n\\int_0^x e^{-\\gamma t}\\frac{I_\\nu(t)}{t^\\nu}\\,dt < M_{\\nu,\\gamma}\\,e^{-\\gamma x}\\frac{I_{\\nu+1}(x)}{x^\\nu}.\n$$",
+          "title": "Gaunt’s open problem on an exponentially weighted modified Bessel integral",
+          "value": "The question asks for a strict upper bound in terms of the first-kind modified Bessel function of the next order. The bound must hold at every positive upper endpoint throughout the full range of positive exponential weights below one."
+        },
+        "zh": {
+          "statement": "记 $I_\\alpha$ 为实阶 $\\alpha$ 的第一类修正贝塞尔函数。对每组实参数 $\\nu>-\\tfrac12$ 和 $0<\\gamma<1$，求一个仅依赖于 $\\nu$ 和 $\\gamma$ 的正常数 $M_{\\nu,\\gamma}$，使下式对每个实数 $x>0$ 都成立。\n\n$$\n\\int_0^x e^{-\\gamma t}\\frac{I_\\nu(t)}{t^\\nu}\\,dt < M_{\\nu,\\gamma}\\,e^{-\\gamma x}\\frac{I_{\\nu+1}(x)}{x^\\nu}.\n$$",
+          "title": "Gaunt 关于指数加权修正贝塞尔积分上界的开放问题",
+          "value": "原题要求用阶数加一的第一类修正贝塞尔函数给出严格上界。对零到一之间的每个权重参数，所求常数须使上界在所有正积分上限处成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Robert E. Gaunt"
+        ],
+        "locator": "Section Two, Open Problem Two dot Ten on manuscript page Eleven. Section One, Equation One dot Three on manuscript page Two defines the function.",
+        "path": "README.md",
+        "prior_credit": "Robert E. Gaunt posed the problem in the second version of the preprint, posted in 2018 and subsequently published in 2019.",
+        "revision": "170912f97411c093deceff433d760eaabd0bf4ef",
+        "sha256": "b58db40d2c9135f68928a538e90693dbed22956585fe06b137a3d14a69b32839"
+      },
+      "state": "preparing",
+      "target_digest": "d5fc3d1b20a50f5a804f35bfce0e6d73cc516372540205dbad66676d306dd812"
+    }
+  }
 }
