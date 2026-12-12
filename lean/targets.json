@@ -31,11 +31,11 @@
         "locator": "Section Two, Open Problem Two dot Ten on manuscript page Eleven. Section One, Equation One dot Three on manuscript page Two defines the function.",
         "path": "README.md",
         "prior_credit": "Robert E. Gaunt posed the problem in the second version of the preprint, posted in 2018 and subsequently published in 2019.",
-        "revision": "170912f97411c093deceff433d760eaabd0bf4ef",
-        "sha256": "b58db40d2c9135f68928a538e90693dbed22956585fe06b137a3d14a69b32839"
+        "revision": "2f9316d1c16fb5bf64a858eb21396345f81ea0e2",
+        "sha256": "11148fd075f39cb27767e923b94a9346d15a18b1aee1c4f01feecca69dd9df13"
       },
       "state": "preparing",
-      "target_digest": "d5fc3d1b20a50f5a804f35bfce0e6d73cc516372540205dbad66676d306dd812"
+      "target_digest": "384edd5765714cc118baac29532e9d6e0f5a8d896f4a5081002454fb919675a5"
     }
   }
 }
