@@ -24,6 +24,30 @@
           "value": "原题要求用阶数加一的第一类修正贝塞尔函数给出严格上界。对零到一之间的每个权重参数，所求常数须使上界在所有正积分上限处成立。"
         }
       },
+      "review": {
+        "boundary_cases": "Strict hypotheses exclude the lower order boundary, the two weight boundaries, and the zero endpoint. The normalized integrand extends continuously from the right at zero. The volume integral depends only on its values away from that singleton.",
+        "correspondence": {
+          "conclusion": "The weighted integral is strictly less than the product of the chosen positive multiplier, the exponential weight evaluated at the endpoint, and the next-order Bessel quotient.",
+          "correspondence": "The universal order and decay rate precede the existential multiplier, which precedes the universal endpoint. Only the order of the Bessel function changes on the right. The two denominator powers use the original order.",
+          "definitions": "The target uses Gaunt’s first-kind Bessel series on positive arguments, with the same real exponent, factorial, and Gamma factor.",
+          "hypotheses": "The real order exceeds negative one half, the real exponential decay rate is strictly between zero and one, and the endpoint is a positive real number.",
+          "reviewer": "site-review-QQmCY90L8i14il2hEKy5sIWsGVs-x5o6t_gLXsti3ng",
+          "scope": "Open Problem Two dot Ten requests a bound for the full open interval of decay rates and the entire positive range of endpoints. The target expresses the existence of the requested positive witness.",
+          "source_statement": "Manuscript page eleven of Gaunt’s second preprint version asks for a positive constant giving the stated strict bound for every positive endpoint."
+        },
+        "dependencies": "The target uses the Mathlib real power, real Gamma, factorial, infinite sum, exponential, and volume interval integral with the locally defined Bessel series.",
+        "domains": "The order, decay rate, multiplier, and endpoint are real. The Bessel series sums over natural indices starting with zero.",
+        "evidence": {
+          "audit_sha256": "522a0c66248761bbf64aaf5b5fcbbfeaf4efde13d961bfa04b303fcbd650deb4",
+          "owner_pull_request": 2,
+          "proposal_sha256": "f49cd55567a6c5d42f12794440321f1500a515e7412908594408752a528a5aad"
+        },
+        "nonvacuity": "Order zero, decay rate one half, and endpoint one give an instance of the hypotheses. The weighted integrand is integrable on each bounded interval from zero to a positive endpoint.",
+        "preparer": "site-publication-2f9316d1c16fb5bf64a858eb21396345f81ea0e2",
+        "reviewer": "site-review-QQmCY90L8i14il2hEKy5sIWsGVs-x5o6t_gLXsti3ng",
+        "source_sha256": "11148fd075f39cb27767e923b94a9346d15a18b1aee1c4f01feecca69dd9df13",
+        "target_digest": "384edd5765714cc118baac29532e9d6e0f5a8d896f4a5081002454fb919675a5"
+      },
       "source": {
         "authors": [
           "Robert E. Gaunt"
@@ -34,7 +58,7 @@
         "revision": "2f9316d1c16fb5bf64a858eb21396345f81ea0e2",
         "sha256": "11148fd075f39cb27767e923b94a9346d15a18b1aee1c4f01feecca69dd9df13"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "384edd5765714cc118baac29532e9d6e0f5a8d896f4a5081002454fb919675a5"
     }
   }

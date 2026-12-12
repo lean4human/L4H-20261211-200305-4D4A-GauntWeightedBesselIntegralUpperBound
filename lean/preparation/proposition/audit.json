@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The series is compared at positive arguments. The integral with positive upper endpoint is insensitive to the value of the normalized integrand at zero.",
+      "clause": "bessel-series",
+      "conclusion": "The one series defines the first-kind Bessel function at the original order in the integrand and at the next order in the endpoint expression.",
+      "definitions": "Half the argument is raised to the sum of the order and twice the index. The divisor is the index factorial times Gamma of the order plus the index plus one.",
+      "dependencies": "The series interprets the positive-base real powers through Mathlib, with natural factorial coerced to the reals and the ordinary real Gamma function.",
+      "hypotheses": "Gaunt defines the series on positive arguments. Both orders used in the bound exceed negative one half, so every Gamma argument in these two series is positive.",
+      "nonvacuity": "For both used orders and positive arguments the series has positive terms. The ratio of successive terms tends to zero, so the infinite sum represents a finite Bessel value.",
+      "quantifiers": "The local function accepts a real order and argument. The defining sum ranges over all natural indices, beginning at zero.",
+      "scope_and_credit": "The local series follows the first-kind part of Equation One dot Three in Gaunt’s paper. The inequality uses this same definition at both orders.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict inequalities exclude order negative one half and decay rates zero and one. Every interior decay rate is included.",
+      "clause": "parameter-range",
+      "conclusion": "Each pair in the specified ranges is subject to the requirement for a positive multiplier giving a uniform strict upper bound.",
+      "definitions": "The order is the first index of the Bessel function, and the decay rate multiplies the integration variable in the negative exponential.",
+      "dependencies": "The domain restrictions use real strict order and arithmetic. The implication chain has exactly the paper’s three comparisons for the two parameters.",
+      "hypotheses": "The order is strictly greater than negative one half. The decay rate is strictly greater than zero and strictly less than one.",
+      "nonvacuity": "Order zero and decay rate one half satisfy all three parameter premises. The endpoint can independently be any positive real number.",
+      "quantifiers": "Gaunt’s real order and real decay rate are universally quantified. They are fixed before the multiplier is chosen.",
+      "scope_and_credit": "Gaunt gives the ranges in the final line of Open Problem Two dot Ten. Remark Two dot Nine supplies the context of the narrower estimates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness must exceed zero. Its range of validity includes endpoints arbitrarily close to zero from above and arbitrarily large positive endpoints.",
+      "clause": "uniform-constant",
+      "conclusion": "At every positive real endpoint the same positive witness multiplies the weighted next-order quotient for the fixed parameter pair.",
+      "definitions": "The quantifier order allows the multiplier to depend on the order and decay rate, and fixes it over the entire positive range of the endpoint.",
+      "dependencies": "The order of the real existential and universal binders gives the uniformity directly. Real multiplication implements the use of the witness in the bound.",
+      "hypotheses": "The witness must satisfy strict positivity as a separate conjunct. Subsequent endpoint instances carry the positive endpoint hypothesis.",
+      "nonvacuity": "For order zero and decay rate one half, both endpoints one and two satisfy the premises and must be handled by the same witness.",
+      "quantifiers": "For each admissible pair Gaunt asks for one real multiplier. The existential binder precedes the universal binder for positive endpoints.",
+      "scope_and_credit": "This is Gaunt’s request for a positive constant valid for all positive endpoints. The target asks for existence of a witness with that property.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a positive argument, normalizing the series by the argument to the original order leaves even integer powers of the argument. This normalized series has a continuous right extension to zero. The single point at zero has volume zero.",
+      "clause": "strict-weighted-integral-bound",
+      "conclusion": "The integral is strictly smaller than the multiplier times the exponential weight at the endpoint and the next-order Bessel function divided by the endpoint to the original order.",
+      "definitions": "The positively oriented volume interval integral uses the negative exponential at the running variable, multiplied by the original-order Bessel function divided by the variable to that order. On the right the exponential is evaluated at the endpoint and the Bessel order increases by one.",
+      "dependencies": "The corrected integral identifier denotes the Mathlib volume interval integral with the integrand and limits supplied explicitly. Real exponential and real power implement both weight and denominator.",
+      "hypotheses": "The endpoint is positive, the order is above negative one half, the real decay rate is strictly between zero and one, and the multiplier is positive.",
+      "nonvacuity": "The normalized power series converges uniformly on bounded intervals by the ratio test, yielding a finite integral for each positive endpoint. The Bessel series on the right is positive there.",
+      "quantifiers": "Once the multiplier is chosen for a fixed admissible parameter pair, the comparison is required for every strictly positive real endpoint.",
+      "scope_and_credit": "The strict comparison with one order shift and identical denominator exponents comes from Gaunt’s Open Problem Two dot Ten on manuscript page eleven.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f49cd55567a6c5d42f12794440321f1500a515e7412908594408752a528a5aad",
+  "repository": "lean4human/L4H-20261211-200305-4D4A-GauntWeightedBesselIntegralUpperBound",
+  "reviewer_operation": "site-review-QQmCY90L8i14il2hEKy5sIWsGVs-x5o6t_gLXsti3ng",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Gaunt’s second preprint defines the modified Bessel function of the first kind in Equation One dot Three and independently states Open Problem Two dot Ten on manuscript page eleven. The four clauses account for the defining series, the complete strict parameter range, one positive constant chosen before the endpoint, and the strict integral upper bound. Both denominator powers are the original order and the right-hand Bessel function uses the next order.",
+  "source_digest": "11148fd075f39cb27767e923b94a9346d15a18b1aee1c4f01feecca69dd9df13",
+  "target_id": "proposition"
+}
