@@ -8,7 +8,7 @@ def wishpool_target_prop : Prop :=
   ∀ ν γ : ℝ, -(1 / 2 : ℝ) < ν → 0 < γ → γ < 1 →
     ∃ M : ℝ, 0 < M ∧
       ∀ x : ℝ, 0 < x →
-        intervalIntegral.integral
+        intervalIntegral
           (fun t : ℝ => Real.exp (-γ * t) * (besselI ν t / Real.rpow t ν))
           0 x MeasureTheory.volume <
           M * Real.exp (-γ * x) * (besselI (ν + 1) x / Real.rpow x ν)

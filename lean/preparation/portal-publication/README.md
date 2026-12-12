@@ -27,3 +27,21 @@ The portal freezes the statement below and registers the exact [Lean target](../
     $$
     I_\alpha(y)=\sum_{k=0}^{\infty}\frac{(y/2)^{\alpha+2k}}{k!\,\Gamma(\alpha+k+1)}.
     $$
+
+## Source attribution
+
+Authors: Robert E. Gaunt
+
+Location: Section Two, Open Problem Two dot Ten on manuscript page Eleven. Section One, Equation One dot Three on manuscript page Two defines the function.
+
+Robert E. Gaunt posed the problem in the second version of the preprint, posted in 2018 and subsequently published in 2019.
+
+Previous manuscript commit: `170912f97411c093deceff433d760eaabd0bf4ef`
+
+## 中文题面
+
+记 $I_\alpha$ 为实阶 $\alpha$ 的第一类修正贝塞尔函数。对每组实参数 $\nu>-\tfrac12$ 和 $0<\gamma<1$，求一个仅依赖于 $\nu$ 和 $\gamma$ 的正常数 $M_{\nu,\gamma}$，使下式对每个实数 $x>0$ 都成立。
+
+$$
+\int_0^x e^{-\gamma t}\frac{I_\nu(t)}{t^\nu}\,dt < M_{\nu,\gamma}\,e^{-\gamma x}\frac{I_{\nu+1}(x)}{x^\nu}.
+$$
